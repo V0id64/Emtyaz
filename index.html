@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Endo & Repro" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Munjiz — Endocrine & Reproductive System</title>
+  <!-- Inline SVG App Icon for iOS/Android Home Screen -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='112' font-size='84' text-anchor='middle' fill='white' font-family='system-ui, sans-serif'%3E%E2%9C%93%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #7c3aed;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --accent: #8b5cf6;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Header & Progress Dashboard */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+      color: #ffffff;
+      padding: calc(env(safe-area-inset-top, 16px) + 18px) 18px 22px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-top {
+      max-width: 960px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .progress-card {
+      max-width: 960px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 12px 15px;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .progress-numbers {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .progress-numbers span {
+      color: #34d399;
+      margin-left: 6px;
+      font-size: 0.85rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Controls Bar */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filter-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Gland Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.completed {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .card-header {
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to right, var(--card-tint, rgba(37, 99, 235, 0.06)), transparent);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      background: var(--card-badge, var(--primary-soft));
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .count-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .card.completed .count-badge {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .check-all-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .check-all-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .lecture-list {
+      list-style: none;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lecture-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 9px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .lecture-item:hover {
+      background: var(--surface-2);
+    }
+
+    .lecture-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: var(--surface);
+    }
+
+    body.dark .lecture-item input[type="checkbox"] {
+      border-color: #475569;
+    }
+
+    .lecture-item input[type="checkbox"]:checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .lecture-item input[type="checkbox"]:checked::before {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2.3px solid #fff;
+      border-bottom: 2.3px solid #fff;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    .lecture-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .subj-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 1.5px 7px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+      margin-right: 5px;
+    }
+
+    .lecture-title {
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .lecture-item.done .lecture-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.72;
+    }
+
+    /* Subject Tag Colors */
+    .tag-Anatomy { background: #dbeafe; color: #1d4ed8; }
+    .tag-Histology { background: #f3e8ff; color: #7e22ce; }
+    .tag-Physiology { background: #dcfce7; color: #15803d; }
+    .tag-Pathology { background: #fee2e2; color: #b91c1c; }
+    .tag-Pharmacology { background: #e0e7ff; color: #4338ca; }
+    .tag-Biochemistry { background: #fef3c7; color: #b45309; }
+    .tag-Microbiology { background: #ffedd5; color: #c2410c; }
+    .tag-Parasitology { background: #fce7f3; color: #be185d; }
+
+    body.dark .tag-Anatomy { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    body.dark .tag-Histology { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    body.dark .tag-Physiology { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    body.dark .tag-Pathology { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    body.dark .tag-Pharmacology { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+    body.dark .tag-Biochemistry { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    body.dark .tag-Microbiology { background: rgba(249, 115, 22, 0.2); color: #fdba74; }
+    body.dark .tag-Parasitology { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
+
+    /* Modal for Share / Backup / Reset */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal h2 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-danger {
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.28s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-badge">M</div>
+        <div>
+          <h1>Endocrine & Reproductive</h1>
+          <p>Lecture Study Tracker • Munjiz Style</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeBtn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">🌙</button>
+        <button class="icon-btn" id="menuBtn" title="Share & Options" aria-label="Share and Options">⚙️</button>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-stats">
+        <span class="progress-label">Overall Study Progress</span>
+        <span class="progress-numbers" id="progressText">0 / 0 <span>(0%)</span></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search gland, subject, or lecture..." />
+        </div>
+      </div>
+
+      <div class="filter-pills" id="statusFilters">
+        <button class="pill active" data-filter="all">All Lectures</button>
+        <button class="pill" data-filter="remaining">Remaining</button>
+        <button class="pill" data-filter="completed">Completed</button>
+      </div>
+
+      <div class="filter-pills" id="subjectFilters">
+        <button class="pill active" data-subj="ALL">All Subjects</button>
+      </div>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+  </main>
+
+  <!-- Settings / Share Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2>Progress & Sharing</h2>
+      <p>Your checkmarks save automatically on this device. You can also copy a snapshot link to share your progress with friends.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="copyProgressLinkBtn">🔗 Copy Link with My Progress</button>
+        <button class="btn" id="exportJsonBtn">📥 Download Backup (.json)</button>
+        <button class="btn btn-danger" id="resetAllBtn">🗑️ Reset All Checkboxes</button>
+        <button class="btn" id="closeModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SYLLABUS = [
+      {
+        id: "pituitary",
+        title: "Pituitary Gland",
+        icon: "🧠",
+        tint: "rgba(59, 130, 246, 0.08)",
+        lectures: [
+          { id: "pit-1", subject: "Anatomy", title: "Anatomy of pituitary and thyroid glands" },
+          { id: "pit-2", subject: "Histology", title: "Pituitary and Pineal glands" },
+          { id: "pit-3", subject: "Physiology", title: "Introduction to endocrinology" },
+          { id: "pit-4", subject: "Physiology", title: "Adenohypophyseal hormones" },
+          { id: "pit-5", subject: "Physiology", title: "Posterior pituitary hormones" },
+          { id: "pit-6", subject: "Pathology", title: "Pituitary gland" },
+          { id: "pit-7", subject: "Pharmacology", title: "Drugs affecting pituitary gland Part 2" },
+          { id: "pit-8", subject: "Biochemistry", title: "Signal transduction and MOA of hormones" }
+        ]
+      },
+      {
+        id: "pineal",
+        title: "Pineal Gland",
+        icon: "🌙",
+        tint: "rgba(168, 85, 247, 0.08)",
+        lectures: [
+          { id: "pin-1", subject: "Histology", title: "Pituitary and Pineal glands" }
+        ]
+      },
+      {
+        id: "thyroid",
+        title: "Thyroid Gland",
+        icon: "🦋",
+        tint: "rgba(16, 185, 129, 0.08)",
+        lectures: [
+          { id: "thy-1", subject: "Anatomy", title: "Anatomy of pituitary and thyroid glands" },
+          { id: "thy-2", subject: "Histology", title: "Thyroid, Parathyroid, Suprarenal and Pancreas" },
+          { id: "thy-3", subject: "Physiology", title: "Thyroid hormones" },
+          { id: "thy-4", subject: "Pathology", title: "Thyroid and parathyroid I" },
+          { id: "thy-5", subject: "Pathology", title: "Thyroid and parathyroid II" },
+          { id: "thy-6", subject: "Pharmacology", title: "Thyroid gland I" },
+          { id: "thy-7", subject: "Pharmacology", title: "Thyroid gland II" },
+          { id: "thy-8", subject: "Biochemistry", title: "Signal transduction and MOA of hormones" }
+        ]
+      },
+      {
+        id: "parathyroid",
+        title: "Parathyroid & Calcium",
+        icon: "🦴",
+        tint: "rgba(34, 197, 94, 0.08)",
+        lectures: [
+          { id: "para-1", subject: "Histology", title: "Thyroid, Parathyroid, Suprarenal and Pancreas" },
+          { id: "para-2", subject: "Physiology", title: "Hormonal control of calcium metabolism" },
+          { id: "para-3", subject: "Pathology", title: "Thyroid and parathyroid I" },
+          { id: "para-4", subject: "Pathology", title: "Thyroid and parathyroid II" }
+        ]
+      },
+      {
+        id: "adrenal",
+        title: "Suprarenal (Adrenal) Glands",
+        icon: "⚡",
+        tint: "rgba(245, 158, 11, 0.09)",
+        lectures: [
+          { id: "adr-1", subject: "Anatomy", title: "Suprarenal glands and endocrine pancreas" },
+          { id: "adr-2", subject: "Histology", title: "Thyroid, Parathyroid, Suprarenal and Pancreas" },
+          { id: "adr-3", subject: "Physiology", title: "Normal function of adrenal gland" },
+          { id: "adr-4", subject: "Pathology", title: "Adrenal gland tumours" },
+          { id: "adr-5", subject: "Pharmacology", title: "Corticosteroids" },
+          { id: "adr-6", subject: "Biochemistry", title: "Signal transduction and MOA of hormones" }
+        ]
+      },
+      {
+        id: "pancreas",
+        title: "Endocrine Pancreas & Diabetes Mellitus",
+        icon: "🩸",
+        tint: "rgba(99, 102, 241, 0.08)",
+        lectures: [
+          { id: "pan-1", subject: "Anatomy", title: "Suprarenal glands and endocrine pancreas" },
+          { id: "pan-2", subject: "Histology", title: "Thyroid, Parathyroid, Suprarenal and Pancreas" },
+          { id: "pan-3", subject: "Physiology", title: "Endocrine pancreas" },
+          { id: "pan-4", subject: "Pharmacology", title: "Diabetes Mellitus part 2" },
+          { id: "pan-5", subject: "Biochemistry", title: "Insulin and glucagon" },
+          { id: "pan-6", subject: "Microbiology", title: "Immunological base of endocrine diseases" }
+        ]
+      },
+      {
+        id: "male-repro",
+        title: "Male Reproductive System",
+        icon: "♂️",
+        tint: "rgba(14, 165, 233, 0.08)",
+        lectures: [
+          { id: "mr-1", subject: "Anatomy", title: "Anatomy of male reproductive system" },
+          { id: "mr-2", subject: "Histology", title: "The male genital system I & II" },
+          { id: "mr-3", subject: "Physiology", title: "The male reproductive physiology" },
+          { id: "mr-4", subject: "Pathology", title: "Diseases of the prostate" },
+          { id: "mr-5", subject: "Pathology", title: "Diseases of testis" },
+          { id: "mr-6", subject: "Pharmacology", title: "Androgens" },
+          { id: "mr-7", subject: "Biochemistry", title: "Biochemistry of male & female reproduction" },
+          { id: "mr-8", subject: "Microbiology", title: "Non STDs I" },
+          { id: "mr-9", subject: "Microbiology", title: "Sexual transmitted diseases I & II" },
+          { id: "mr-10", subject: "Parasitology", title: "Sexually transmitted parasites" }
+        ]
+      },
+      {
+        id: "dev-male",
+        title: "Development of Male Genital System",
+        icon: "🧬",
+        tint: "rgba(6, 182, 212, 0.08)",
+        lectures: [
+          { id: "dm-1", subject: "Anatomy", title: "Development of male genital system" },
+          { id: "dm-2", subject: "Microbiology", title: "Congenital infections I & II" },
+          { id: "dm-3", subject: "Parasitology", title: "Congenital transmitted parasites" }
+        ]
+      },
+      {
+        id: "female-repro",
+        title: "Female Reproductive System",
+        icon: "♀️",
+        tint: "rgba(236, 72, 153, 0.08)",
+        lectures: [
+          { id: "fr-1", subject: "Anatomy", title: "Anatomy of female reproductive system" },
+          { id: "fr-2", subject: "Histology", title: "Female genital system I & II" },
+          { id: "fr-3", subject: "Physiology", title: "Female reproductive system and ovarian cycle" },
+          { id: "fr-4", subject: "Physiology", title: "Menstrual cycle, ovarian hormones, physiology of puberty and menopause" },
+          { id: "fr-5", subject: "Pathology", title: "Inflammatory lesions, tumours of vulva, vagina, cervix" },
+          { id: "fr-6", subject: "Pathology", title: "Pathology of uterus; Ovarian pathology" },
+          { id: "fr-7", subject: "Pharmacology", title: "Female sex hormones" },
+          { id: "fr-8", subject: "Biochemistry", title: "Biochemistry of male & female reproduction" },
+          { id: "fr-9", subject: "Microbiology", title: "Non STDs I" },
+          { id: "fr-10", subject: "Microbiology", title: "Sexual transmitted diseases I & II" },
+          { id: "fr-11", subject: "Parasitology", title: "Sexually transmitted parasites" }
+        ]
+      },
+      {
+        id: "dev-female",
+        title: "Development of Female Genital System",
+        icon: "🌸",
+        tint: "rgba(217, 70, 239, 0.08)",
+        lectures: [
+          { id: "df-1", subject: "Anatomy", title: "Development of female genital system" },
+          { id: "df-2", subject: "Microbiology", title: "Congenital infections I & II" },
+          { id: "df-3", subject: "Parasitology", title: "Congenital transmitted parasites" }
+        ]
+      },
+      {
+        id: "pelvis-perineum",
+        title: "Pelvis & Perineum",
+        icon: "🦴",
+        tint: "rgba(234, 179, 8, 0.08)",
+        lectures: [
+          { id: "pp-1", subject: "Anatomy", title: "Anatomy of the pelvis" },
+          { id: "pp-2", subject: "Anatomy", title: "Anatomy of perineum" }
+        ]
+      },
+      {
+        id: "pregnancy",
+        title: "Pregnancy, Labour & Lactation",
+        icon: "🤰",
+        tint: "rgba(244, 63, 94, 0.08)",
+        lectures: [
+          { id: "pr-1", subject: "Physiology", title: "Physiology of pregnancy, labour and lactation" },
+          { id: "pr-2", subject: "Pathology", title: "Pathology of trophoblastic diseases" }
+        ]
+      },
+      {
+        id: "breast",
+        title: "Breast",
+        icon: "🎗️",
+        tint: "rgba(251, 113, 133, 0.08)",
+        lectures: [
+          { id: "br-1", subject: "Pathology", title: "Diseases of the breast" },
+          { id: "br-2", subject: "Pathology", title: "Carcinoma of the breast" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "munjiz_endo_repro_v1";
+    const THEME_KEY = "munjiz_theme_v1";
+
+    let checkedIds = new Set();
+    let activeStatus = "all";
+    let activeSubject = "ALL";
+    let searchQuery = "";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function loadState() {
+      // Check if URL has shared state ?done=...
+      const params = new URLSearchParams(window.location.search);
+      const shared = params.get("done");
+      if (shared) {
+        shared.split(",").filter(Boolean).forEach(id => checkedIds.add(id));
+        saveState();
+        window.history.replaceState({}, document.title, window.location.pathname);
+        showToast("Loaded shared progress!");
+        return;
+      }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          JSON.parse(raw).forEach(id => checkedIds.add(id));
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedIds]));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.body.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "☀️";
+      }
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    });
+
+    function buildSubjectFilters() {
+      const subjects = new Set();
+      SYLLABUS.forEach(g => g.lectures.forEach(l => subjects.add(l.subject)));
+      const container = document.getElementById("subjectFilters");
+      subjects.forEach(subj => {
+        const btn = document.createElement("button");
+        btn.className = "pill";
+        btn.dataset.subj = subj;
+        btn.textContent = subj;
+        container.appendChild(btn);
+      });
+
+      container.addEventListener("click", e => {
+        const btn = e.target.closest(".pill");
+        if (!btn) return;
+        container.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        activeSubject = btn.dataset.subj;
+        render();
+      });
+    }
+
+    document.getElementById("statusFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      document.querySelectorAll("#statusFilters .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      activeStatus = btn.dataset.filter;
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    function updateProgress() {
+      let total = 0;
+      let done = 0;
+      SYLLABUS.forEach(g => {
+        g.lectures.forEach(l => {
+          total++;
+          if (checkedIds.has(l.id)) done++;
+        });
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressText").innerHTML = `${done} / ${total} <span>(${pct}%)</span>`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function toggleLecture(id) {
+      if (checkedIds.has(id)) {
+        checkedIds.delete(id);
+      } else {
+        checkedIds.add(id);
+      }
+      saveState();
+      render();
+    }
+
+    function toggleGland(glandId) {
+      const gland = SYLLABUS.find(g => g.id === glandId);
+      if (!gland) return;
+      const allDone = gland.lectures.every(l => checkedIds.has(l.id));
+      gland.lectures.forEach(l => {
+        if (allDone) checkedIds.delete(l.id);
+        else checkedIds.add(l.id);
+      });
+      saveState();
+      render();
+    }
+
+    function render() {
+      updateProgress();
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = "";
+      let visibleCards = 0;
+
+      SYLLABUS.forEach(gland => {
+        const glandMatchesSearch = gland.title.toLowerCase().includes(searchQuery);
+
+        const filteredLectures = gland.lectures.filter(lec => {
+          const isDone = checkedIds.has(lec.id);
+          if (activeStatus === "completed" && !isDone) return false;
+          if (activeStatus === "remaining" && isDone) return false;
+          if (activeSubject !== "ALL" && lec.subject !== activeSubject) return false;
+          if (searchQuery && !glandMatchesSearch) {
+            const matchText = `${lec.subject} ${lec.title}`.toLowerCase();
+            if (!matchText.includes(searchQuery)) return false;
+          }
+          return true;
+        });
+
+        if (filteredLectures.length === 0) return;
+        visibleCards++;
+
+        const totalInGland = gland.lectures.length;
+        const doneInGland = gland.lectures.filter(l => checkedIds.has(l.id)).length;
+        const isGlandComplete = doneInGland === totalInGland;
+
+        const card = document.createElement("section");
+        card.className = `card ${isGlandComplete ? "completed" : ""}`;
+        card.style.setProperty("--card-tint", gland.tint);
+
+        const header = document.createElement("div");
+        header.className = "card-header";
+        header.innerHTML = `
+          <div class="card-title-wrap">
+            <div class="card-icon">${gland.icon}</div>
+            <h2 class="card-title">${gland.title}</h2>
+          </div>
+          <div class="card-meta">
+            <span class="count-badge">${doneInGland}/${totalInGland}</span>
+            <button class="check-all-btn" type="button">${isGlandComplete ? "Uncheck" : "All ✓"}</button>
+          </div>
+        `;
+
+        header.querySelector(".check-all-btn").addEventListener("click", e => {
+          e.stopPropagation();
+          toggleGland(gland.id);
+        });
+
+        const ul = document.createElement("ul");
+        ul.className = "lecture-list";
+
+        filteredLectures.forEach(lec => {
+          const isDone = checkedIds.has(lec.id);
+          const li = document.createElement("li");
+          li.className = `lecture-item ${isDone ? "done" : ""}`;
+          li.innerHTML = `
+            <input type="checkbox" ${isDone ? "checked" : ""} aria-label="${lec.title}" />
+            <div class="lecture-content">
+              <span class="subj-tag tag-${lec.subject}">${lec.subject}</span>
+              <div class="lecture-title">${lec.title}</div>
+            </div>
+          `;
+          li.addEventListener("click", () => toggleLecture(lec.id));
+          ul.appendChild(li);
+        });
+
+        card.appendChild(header);
+        card.appendChild(ul);
+        grid.appendChild(card);
+      });
+
+      if (visibleCards === 0) {
+        grid.innerHTML = `<div class="empty-state">No lectures match your current filter.</div>`;
+      }
+    }
+
+    // Modal handlers
+    const modal = document.getElementById("modalBackdrop");
+    document.getElementById("menuBtn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    document.getElementById("copyProgressLinkBtn").addEventListener("click", () => {
+      const url = new URL(window.location.href);
+      if (checkedIds.size > 0) {
+        url.searchParams.set("done", [...checkedIds].join(","));
+      }
+      navigator.clipboard?.writeText(url.toString()).then(() => {
+        showToast("Progress link copied!");
+        modal.classList.remove("open");
+      }).catch(() => {
+        showToast("Could not copy automatically");
+      });
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ completed: [...checkedIds], exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "endocrine-repro-progress.json";
+      a.click();
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (confirm("Reset all checked lectures?")) {
+        checkedIds.clear();
+        saveState();
+        render();
+        modal.classList.remove("open");
+        showToast("All checkboxes reset");
+      }
+    });
+
+    initTheme();
+    loadState();
+    buildSubjectFilters();
+    render();
+  </script>
+</body>
+</html>
